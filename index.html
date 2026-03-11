@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiveHub Applications | Staff Form</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0d12;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top, #1f1f2e, #0d0d12);
+        }
+
+        .container {
+            background-color: #1a1a24;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 700px; /* Lățime mărită pentru un formular mai lung */
+            border-top: 4px solid #f39c12;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header h1 span {
+            color: #f39c12;
+        }
+
+        .header p {
+            color: #a0a0b0;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        .warning-text {
+            color: #e74c3c;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #f39c12;
+            font-size: 18px;
+            border-bottom: 1px solid #33334d;
+            padding-bottom: 8px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #d1d1e0;
+            font-weight: 600;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: #0d0d12;
+            border: 1px solid #33334d;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f39c12;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #f39c12;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 20px;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #e67e22;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        #status-message {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .success { background-color: #2ecc71; color: #000; }
+        .error { background-color: #e74c3c; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1><span>FiveHub</span> Staff Application</h1>
+            <p>Please answer all questions honestly.</p>
+        </div>
+        <div class="warning-text">Minimum age required: 15 years</div>
+
+        <form id="staffForm">
+            <div class="section-title">1. Basic Information</div>
+            <div class="form-group">
+                <label>Name / Nickname:</label>
+                <input type="text" id="q_name" required>
+            </div>
+            <div class="form-group">
+                <label>Discord Username:</label>
+                <input type="text" id="q_discord" required placeholder="e.g., username#1234 or @username">
+            </div>
+            <div class="form-group">
+                <label>Age:</label>
+                <input type="number" id="q_age" required min="15">
+            </div>
+            <div class="form-group">
+                <label>Country / Timezone:</label>
+                <input type="text" id="q_timezone" required>
+            </div>
+
+            <div class="section-title">2. Experience</div>
+            <div class="form-group">
+                <label>Have you been staff before? If yes, where:</label>
+                <textarea id="q_exp_where" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>What staff positions did you have:</label>
+                <input type="text" id="q_exp_roles" required>
+            </div>
+            <div class="form-group">
+                <label>How much experience do you have with moderation:</label>
+                <textarea id="q_exp_mod" required></textarea>
+            </div>
+
+            <div class="section-title">3. Activity</div>
+            <div class="form-group">
+                <label>How many hours per day can you be active:</label>
+                <input type="text" id="q_act_hours" required>
+            </div>
+            <div class="form-group">
+                <label>At what times are you usually online:</label>
+                <input type="text" id="q_act_times" required>
+            </div>
+
+            <div class="section-title">4. Knowledge</div>
+            <div class="form-group">
+                <label>Do you know how to handle rule breakers, spammers, and toxic users:</label>
+                <textarea id="q_know_rules" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Do you have experience with FiveM servers or communities:</label>
+                <textarea id="q_know_fivem" required></textarea>
+            </div>
+
+            <div class="section-title">5. Situational Questions</div>
+            <div class="form-group">
+                <label>What would you do if two members start arguing in chat:</label>
+                <textarea id="q_sit_argue" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>What would you do if someone is advertising without permission:</label>
+                <textarea id="q_sit_adv" required></textarea>
+            </div>
+
+            <div class="section-title">6. Motivation</div>
+            <div class="form-group">
+                <label>Why do you want to become staff:</label>
+                <textarea id="q_mot_why" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Why should we choose you over other applicants:</label>
+                <textarea id="q_mot_choose" required></textarea>
+            </div>
+
+            <div class="section-title">7. Final</div>
+            <div class="form-group">
+                <label>Do you agree to follow the staff rules and remain respectful to all members:</label>
+                <select id="q_final_rules" required>
+                    <option value="" disabled selected>Select an option...</option>
+                    <option value="Yes">Yes, I agree.</option>
+                    <option value="No">No.</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
+            <div id="status-message"></div>
+        </form>
+    </div>
+
+    <script>
+        // --- AICI TREBUIE SĂ PUI LINK-UL TĂU DE WEBHOOK DE LA DISCORD ---
+        const WEBHOOK_URL = 'https://discord.com/api/webhooks/1481380290835517481/UYBc027QMvPcfBdbwljjGsd0UWqu2g0qLWDDz3xq2AqZV9PQmNR0n0OaoYzOL96NL79z'; 
+
+        document.getElementById('staffForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const btn = document.getElementById('submitBtn');
+            const statusMsg = document.getElementById('status-message');
+            
+            // Verificăm dacă utilizatorul a acceptat regulile
+            if(document.getElementById('q_final_rules').value === "No") {
+                alert("You must agree to the rules to apply!");
+                return;
+            }
+
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            // Construim mesajul (Embed) pentru Discord
+            const payload = {
+                username: "FIVEHUB:APP",
+                avatar_url: "https://i.imgur.com/a/z69lW68", // Poți schimba cu logo-ul tău
+                embeds: [{
+                    title: "📝 FIVEHUB:APP",
+                    color: 15965184, // Culoarea portocalie (#f39c12 transformat in decimal)
+                    fields: [
+                        { name: "👤 Basic Information", value: `**Name:** ${document.getElementById('q_name').value}\n**Discord:** ${document.getElementById('q_discord').value}\n**Age:** ${document.getElementById('q_age').value}\n**Timezone:** ${document.getElementById('q_timezone').value}`, inline: false },
+                        { name: "💼 Experience", value: `**Been staff?** ${document.getElementById('q_exp_where').value}\n**Positions:** ${document.getElementById('q_exp_roles').value}\n**Mod Experience:** ${document.getElementById('q_exp_mod').value}`, inline: false },
+                        { name: "⏱️ Activity", value: `**Hours/day:** ${document.getElementById('q_act_hours').value}\n**Times online:** ${document.getElementById('q_act_times').value}`, inline: false },
+                        { name: "🧠 Knowledge", value: `**Handling rule breakers:** ${document.getElementById('q_know_rules').value}\n**FiveM Experience:** ${document.getElementById('q_know_fivem').value}`, inline: false },
+                        { name: "🛡️ Situational", value: `**Arguing in chat:** ${document.getElementById('q_sit_argue').value}\n**Advertising:** ${document.getElementById('q_sit_adv').value}`, inline: false },
+                        { name: "🔥 Motivation", value: `**Why become staff:** ${document.getElementById('q_mot_why').value}\n**Why choose you:** ${document.getElementById('q_mot_choose').value}`, inline: false },
+                        { name: "✅ Final", value: `**Agreed to rules:** ${document.getElementById('q_final_rules').value}`, inline: false }
+                    ],
+                    footer: { text: "FiveHub Application System" },
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            // Trimitem datele către Discord
+            fetch(WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                if (response.ok) {
+                    btn.style.display = 'none';
+                    statusMsg.textContent = 'Application submitted successfully! We will contact you on Discord.';
+                    statusMsg.className = 'success';
+                    statusMsg.style.display = 'block';
+                    document.getElementById('staffForm').reset();
+                } else {
+                    throw new Error('Network response was not ok');
+                }
+            })
+            .catch(error => {
+                btn.textContent = 'Submit Application';
+                btn.disabled = false;
+                statusMsg.textContent = 'Error sending application. Did you set the Webhook URL correctly?';
+                statusMsg.className = 'error';
+                statusMsg.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
